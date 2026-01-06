@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Confirmar Devolución</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p>Estás a punto de registrar la devolución del equipo:</p>
+        <h4 class="text-primary">{{ prestamo.equipo.nombre }} ({{ prestamo.equipo.codigo }})</h4>
+        <p>Fecha límite: {{ prestamo.fecha_prevista_devolucion.strftime('%d/%m/%Y %H:%M') if prestamo.fecha_prevista_devolucion else 'No establecida' }}</p>
+
+        {% if vencido %}
+        <div class="alert alert-danger">
+            <strong>¡Equipo vencido!</strong><br>
+            Días de retraso: <strong>{{ dias_retraso }}</strong><br>
+            Multa por día: <strong>${{ "%.2f"|format(prestamo.equipo.multa_por_dia) }}</strong><br>
+            <h4>Multa total: <strong class="text-danger">${{ "%.2f"|format(multa) }}</strong></h4>
+        </div>
+        {% else %}
+        <div class="alert alert-success">
+            <strong>¡A tiempo!</strong> No se aplicará multa.
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            <p class="fw-bold">¿Confirmas la devolución?</p>
+            <button type="submit" class="btn btn-success btn-lg">Sí, registrar devolución</button>
+            <a href="{{ url_for('prestamos') }}" class="btn btn-secondary btn-lg">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
